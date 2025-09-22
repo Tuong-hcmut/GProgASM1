@@ -19,7 +19,7 @@ class Sprite:
         current_resolution: Tuple[int, int] = (800, 600)   # Actual resolution for scaling
     ):
         self.original_image = image.copy()                 # Keep unscaled copy
-        self.image = self.original_image                                 # Scaled copy
+        self.image = self.original_image                   # Scaled copy
         self.x = x * current_resolution[0] / base_resolution[0]
         self.y = y * current_resolution[1] / base_resolution[1]
         self.target_height = target_height
@@ -58,14 +58,15 @@ class Sprite:
 
     def is_hit(self, point: Tuple[int, int]) -> bool:                     # Literally battleship
         return self.use_hitbox and self.rect.collidepoint(point)
-
     
 
 # MetaData
 @dataclass
-class AnimFrameData:                 # MetaData of a specific animation cycle
-    start_frame: int                 # Index of frame 0 of animation, relative to frame 0 of the sprite sheet
-    num_frames: int                  # Array length
+class AnimFrameData:                     # MetaData of a specific animation cycle
+    start_frame: int                     # Index of frame 0 of animation, relative to frame 0 of the sprite sheet
+    num_frames: int                      # Array length
+
+
 @dataclass
 class AnimData:                          # The sprites and how to navigate them
     images: List[pygame.Surface]         # The sprite sheet
@@ -187,6 +188,7 @@ def _validate_frame_size(sheet: pygame.Surface, frame_w: int, frame_h: int) -> N
             f"Frame size {frame_w}x{frame_h} larger than sheet {sheet_w}x{sheet_h}"
         )
 
+
 def _safe_append_frame_info(
     frame_info: List[AnimFrameData],
     start_index: int,
@@ -201,12 +203,15 @@ def _safe_append_frame_info(
             f"end {start_index + num_frames}, max {max_frames}"
         )
     frame_info.append(AnimFrameData(start_frame=start_index, num_frames=num_frames))
+
+
 # Sheet Parsing
 def load_sheets(
     frame_files: List[str]
 ) -> List[pygame.Surface]:
     # Loads sheets from file, feed the output from this into the functions below
     return [pygame.image.load(p).convert_alpha() for p in frame_files]
+
 
 # Takes output from load_sheets and returns output fit for assigning to AnimData
 def from_strip_sheets(
